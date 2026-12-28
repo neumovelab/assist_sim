@@ -1,3 +1,9 @@
+<!-- =================================================
+    Copyright 2026 NeuMove Laboratory, Northeastern University (modifications)
+    Model   :: Modular Prosthetic Limb (MPL)
+    Source  :: MyoSuite MPL_sim (Copyright 2018 Vikash Kumar, Apache License 2.0); modified by NeuMove Laboratory (see CONVERSION.md)
+    License :: Apache License, Version 2.0 (see LICENSE and NOTICE)
+====================================================== -->
 <mujocoinclude>
 <!-- LEFT ARM -->
 <body name="prosthesis/Lmpl_attach" pos="0.18 0.1 1.38" euler="1.57 -1.57 0" childclass="MPL_arm">

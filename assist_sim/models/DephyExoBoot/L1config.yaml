@@ -1,3 +1,6 @@
+# Copyright 2026 NeuMove Laboratory, Northeastern University
+# Dephy ExoBoot ankle exoskeleton. Source: model and specifications produced by the NeuMove Laboratory.
+# Licensed under the Apache License, Version 2.0 (see LICENSE and NOTICE).
 device:
   name: "DephyExoBoot_L1"
   model_xml: "L1model.xml"

@@ -1,3 +1,6 @@
+# Copyright 2026 NeuMove Laboratory, Northeastern University
+# Open-Source Leg ankle (transtibial). Source: model resources and specifications shared by the Open-Source Leg project (E. Wilson, E. Rouse).
+# Licensed under the Apache License, Version 2.0 (see LICENSE and NOTICE).
 device:
   name: "OSL_A_L1"
   model_xml: "A_L1model.xml"

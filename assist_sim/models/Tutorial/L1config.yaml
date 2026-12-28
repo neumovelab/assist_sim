@@ -1,3 +1,6 @@
+# Copyright 2026 NeuMove Laboratory, Northeastern University
+# Tutorial ankle exoskeleton (generic example device). Source: NeuMove Laboratory.
+# Licensed under the Apache License, Version 2.0 (see LICENSE and NOTICE).
 device:
   name: "Tutorial_L1"
   model_xml: "L1model.xml"

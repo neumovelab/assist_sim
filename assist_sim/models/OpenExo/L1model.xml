@@ -1,3 +1,9 @@
+<!-- =================================================
+    Copyright 2026 NeuMove Laboratory, Northeastern University
+    Model   :: OpenExo ankle module
+    Source  :: model resources and specifications shared by OpenExo (R. Shepard, Z. F. Lerner)
+    License :: Apache License, Version 2.0 (see LICENSE and NOTICE)
+====================================================== -->
 <mujoco model="OpenExoL1">
     <compiler angle="radian" />
     <default class="main" />

@@ -1,3 +1,6 @@
+# Copyright 2026 NeuMove Laboratory, Northeastern University
+# STRIDE ankle exoskeleton. Source: model resources and specifications shared by C. Robbins and M. Shepherd (Shepherd Laboratory, Northeastern University).
+# Licensed under the Apache License, Version 2.0 (see LICENSE and NOTICE).
 device:
   name: "STRIDE_L2"
   model_xml: "L2model.xml"

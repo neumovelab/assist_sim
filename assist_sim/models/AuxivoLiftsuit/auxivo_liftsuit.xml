@@ -1,3 +1,9 @@
+<!-- =================================================
+    Copyright 2026 NeuMove Laboratory, Northeastern University
+    Model   :: Auxivo LiftSuit back exosuit
+    Source  :: Liftsuit geometry of MyoBack (Walia et al., 2025) in a MyoSuite-based environment (Apache License 2.0); rebuilt by NeuMove Laboratory (see CONVERSION.md)
+    License :: Apache License, Version 2.0 (see LICENSE and NOTICE)
+====================================================== -->
 <mujoco model="AuxivoLiftsuit">
   <!-- Auxivo Liftsuit back-exosuit hardware (MyoAssist collaborator env).
        DEVICE FRAGMENT ONLY: three exo bodies (upper-back panel, waist belt, leg

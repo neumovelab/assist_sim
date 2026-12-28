@@ -1,6 +1,7 @@
 <!-- =================================================
     Copyright 2026 NeuMove Laboratory, Shepherd Laboratory, Northeastern University
     Model   :: STRIDE Ankle Exoskeleton
+    Source  :: model resources and specifications shared by C. Robbins and M. Shepherd (Shepherd Laboratory, Northeastern University)
     Name    :: Slack-Tensioning via Reel-In Differential Elasticity Ankle Exoskeleton
     Author  :: Calder Robbins (robbins.cal@northeastern.edu)
     License :: Apache License, Version 2.0

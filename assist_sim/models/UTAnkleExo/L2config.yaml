@@ -1,3 +1,6 @@
+# Copyright 2026 NeuMove Laboratory, Northeastern University
+# University of Twente ankle exoskeleton. Source: MyoSuite simhive/exo_sim (Copyright 2024 Vikash Kumar, Apache License 2.0); modified by NeuMove Laboratory (placement and hinge per musculoskeletal model).
+# Licensed under the Apache License, Version 2.0 (see LICENSE and NOTICE).
 # =============================================================================
 # UT Ankle Exoskeleton (bilateral) -- assist_sim device config.
 #

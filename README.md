@@ -181,7 +181,7 @@ uncached. Numbers and invalidation rules:
 
 ## License
 
-Apache 2.0. See [LICENSE](LICENSE).
+Apache 2.0, the device models included. See [LICENSE](LICENSE), and [NOTICE](NOTICE) for the source of each device model.
 
 ## Citation
 

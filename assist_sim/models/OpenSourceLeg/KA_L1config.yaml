@@ -1,3 +1,6 @@
+# Copyright 2026 NeuMove Laboratory, Northeastern University
+# Open-Source Leg knee and ankle (transfemoral). Source: model resources and specifications shared by the Open-Source Leg project (E. Wilson, E. Rouse).
+# Licensed under the Apache License, Version 2.0 (see LICENSE and NOTICE).
 device:
   name: "OSL_KA_L1"
   model_xml: "KA_L1model.xml"

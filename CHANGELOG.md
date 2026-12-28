@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.1] — Licenses and device-model sources
+
+No change to any model: every combination compiles to the same model as 1.1.0.
+
+### Added
+
+- **`NOTICE`**: the license of the device models (Apache 2.0, as the code) and the source of
+  each: the developers who shared model resources and specifications, and the models derived
+  from MyoSuite (MPL, UTAnkleExo_L2, YCB, AuxivoLiftsuit, Wheelchair) with their copyright and
+  the modifications made here.
+- **License headers** on every device config and model file that had none, with the model's
+  source; a source line in the existing headers.
+
+### Fixed
+
+- `LICENSE` and `models/MPL/LICENSE` kept the template line "Copyright [yyyy] [name of copyright
+  owner]".
+- The DephyExoBoot_L1 model header named a terrain configuration (copied header).
+
 ## [1.1.0] — MyoAssist 1 manuscript-revision release
 
 Device-model, contact, and keyframe fixes found in the review of the MyoAssist 1 paper, actuator

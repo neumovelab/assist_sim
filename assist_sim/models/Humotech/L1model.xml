@@ -1,3 +1,9 @@
+<!-- =================================================
+    Copyright 2026 NeuMove Laboratory, Northeastern University
+    Model   :: Humotech EXO-010 ankle exoskeleton
+    Source  :: model resources and specifications shared by Humotech (C. Curran, J. Caputo)
+    License :: Apache License, Version 2.0 (see LICENSE and NOTICE)
+====================================================== -->
 <mujoco model="HumotechL1">
     <compiler angle="radian" />
     <default class="main">

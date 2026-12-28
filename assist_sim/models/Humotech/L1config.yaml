@@ -1,3 +1,6 @@
+# Copyright 2026 NeuMove Laboratory, Northeastern University
+# Humotech EXO-010 ankle exoskeleton. Source: model resources and specifications shared by Humotech (C. Curran, J. Caputo).
+# Licensed under the Apache License, Version 2.0 (see LICENSE and NOTICE).
 device:
   name: "Humotech_L1"
   model_xml: "L1model.xml"

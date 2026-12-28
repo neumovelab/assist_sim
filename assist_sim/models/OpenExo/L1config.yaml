@@ -1,3 +1,6 @@
+# Copyright 2026 NeuMove Laboratory, Northeastern University
+# OpenExo ankle module. Source: model resources and specifications shared by OpenExo (R. Shepard, Z. F. Lerner).
+# Licensed under the Apache License, Version 2.0 (see LICENSE and NOTICE).
 device:
   name: "OpenExo_L1"
   model_xml: "L1model.xml"

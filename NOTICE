@@ -1,0 +1,48 @@
+assist_sim (MyoAssist device models and composition pipeline)
+Copyright 2025-2026 NeuMove Laboratory, Northeastern University
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE). The device
+models in assist_sim/models/ (configuration files, model files, and meshes) are part of
+MyoAssist and are distributed under the same license.
+
+Device models
+-------------
+The NeuMove Laboratory built these models. The source of each model's resources and
+specifications (the device developers who shared them, or the NeuMove Laboratory):
+
+  Anatomics       Anatomics ROM ankle exoskeleton: M. Rose and T. Clites, University of
+                  California, Los Angeles
+  HMEDI           Hurotics H-MEDI hip exoskeleton: Hurotics (J. Yang, G. Lee)
+  Hippo           Hippo hip exoskeleton: F. Tourk and M. Shepherd, Shepherd Laboratory,
+                  Northeastern University
+  Humotech        Humotech EXO-010 ankle exoskeleton: Humotech (C. Curran, J. Caputo)
+  KFoot           K-Foot transtibial prosthesis: K. Lee and M. Shepherd, Shepherd Laboratory,
+                  Northeastern University
+  NEUankle        NEUankle powered transtibial prosthesis: N. Carmichael and M. Shepherd,
+                  Shepherd Laboratory, Northeastern University
+  OpenExo         OpenExo ankle module: OpenExo (R. Shepard, Z. F. Lerner)
+  OpenSourceLeg   Open-Source Leg ankle and knee-ankle prostheses: Open-Source Leg project
+                  (E. Wilson, E. Rouse)
+  STRIDE          STRIDE ankle exoskeleton: C. Robbins and M. Shepherd, Shepherd Laboratory,
+                  Northeastern University
+  Tutorial        generic example ankle exoskeleton: NeuMove Laboratory
+  DephyExoBoot    Dephy ExoBoot ankle exoskeleton: model and specifications produced by the
+                  NeuMove Laboratory
+
+Models derived from MyoSuite (https://github.com/MyoHub/myosuite, Apache License 2.0)
+---------------------------------------------------------------------------------------
+  MPL             The Modular Prosthetic Limb model of MyoSuite (MPL_sim), Copyright 2018
+                  Vikash Kumar (models/MPL/LICENSE). Modified by the NeuMove Laboratory: unused
+                  variants removed, the convexhull compiler attribute removed, paths rewritten,
+                  and the MyoChallenge 2024 bimanual scene added (models/MPL/CONVERSION.md).
+  UTAnkleExo      The University of Twente ankle exoskeleton model of MyoSuite
+                  (simhive/exo_sim), Copyright 2024 Vikash Kumar. Modified by the NeuMove
+                  Laboratory: placement and hinge axis per musculoskeletal model, actuators and
+                  attachments in L2config.yaml.
+  YCB             The gelatin box object of MyoSuite, Copyright 2021-2022 Vikash Kumar,
+                  derived from the YCB Object and Model Set.
+  AuxivoLiftsuit  The Auxivo LiftSuit geometry of MyoBack (Walia et al., 2025), from a
+                  MyoSuite-based environment; rebuilt by the NeuMove Laboratory
+                  (models/AuxivoLiftsuit/CONVERSION.md).
+  Wheelchair      From a MyoSuite-based wheelchair environment; rebuilt by the NeuMove
+                  Laboratory (models/Wheelchair/CONVERSION.md).

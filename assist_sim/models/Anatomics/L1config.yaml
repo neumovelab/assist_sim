@@ -1,3 +1,6 @@
+# Copyright 2026 NeuMove Laboratory, Northeastern University
+# Anatomics ROM ankle exoskeleton. Source: model resources and specifications shared by M. Rose and T. Clites (University of California, Los Angeles).
+# Licensed under the Apache License, Version 2.0 (see LICENSE and NOTICE).
 device:
   name: "Anatomics_L1"
   model_xml: "L1model.xml"

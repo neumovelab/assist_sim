@@ -1,3 +1,9 @@
+<!-- =================================================
+    Copyright 2026 NeuMove Laboratory, Northeastern University
+    Model   :: Wheelchair
+    Source  :: a MyoSuite-based wheelchair environment (Apache License 2.0); rebuilt by NeuMove Laboratory (see CONVERSION.md)
+    License :: Apache License, Version 2.0 (see LICENSE and NOTICE)
+====================================================== -->
 <mujocoinclude model="wheelchair_chain">
     <!-- <light pos="0 0 1.5" dir="0 0 -1" directional="true"/>
     <geom type="plane" size="3 3 .01" material="grid" pos = "0 0 -1"/> -->
