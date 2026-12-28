@@ -1,7 +1,7 @@
 <!-- =================================================
     Copyright 2026 NeuMove Laboratory, Northeastern University (modifications)
     Model   :: University of Twente ankle exoskeleton
-    Source  :: MyoSuite simhive/exo_sim (Copyright 2024 Vikash Kumar, Apache License 2.0); modified by NeuMove Laboratory (placement and hinge per musculoskeletal model)
+    Source  :: MyoSuite simhive/exo_sim (Copyright 2024 Vikash Kumar, Apache License 2.0); modified by NeuMove Laboratory (placement and hinge per musculoskeletal model, no floor contact for the foot part)
     License :: Apache License, Version 2.0 (see LICENSE and NOTICE)
 ====================================================== -->
 <mujoco model="UTAnkleExoL2">

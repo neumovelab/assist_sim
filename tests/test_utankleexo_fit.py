@@ -1,4 +1,5 @@
-"""UTAnkleExo_L2 sits on the leg: on every MSK, its hinge is on the ankle axis and its foot part is where myolegs has it.
+"""UTAnkleExo_L2 sits on the leg: on every MSK, its hinge is on the ankle axis and its foot part is where myolegs has it,
+relative to the ankle in the horizontal and relative to the sole in height.
 
 The exo is free-rooted. Its ``connect`` equalities take their leg-side anchors from the
 attachment pose at qpos0, so they report a zero residual wherever that pose puts the exo. That
@@ -6,7 +7,10 @@ hid a 0.9 m misplacement on ``myolegs22`` and 0.2-0.4 m on ``myolegs26`` and ``m
 (A-S4). These checks read the pose against the bones instead. ``myolegs`` is the reference,
 because the source model fits the exo to it, and the left exo is the mirror image of the right.
 The CO build (``planar_root``) turns the skeleton to the ``myolegs22`` frame, and the
-world-parented exo must turn with it.
+world-parented exo must turn with it. The height is read from the sole (the lowest point of
+the foot's contact geoms) because the ankle sits 9.8 mm higher above the sole on
+``myolegs``: at the myolegs height relative to the ankle, the exo's foot part reached 12.5 mm
+below the myolegs22/26 sole (3.2 mm below the myolegs sole) and carried ground reaction force.
 """
 
 from __future__ import annotations
@@ -53,11 +57,42 @@ def _qpos0(msk_key, planar_root=False):
     return model, data
 
 
+def _geom_min_z(model, data, g):
+    """Lowest world z of a geom (mesh vertices, or the shape's extent)."""
+    rot, pos, size = data.geom_xmat[g].reshape(3, 3), data.geom_xpos[g], model.geom_size[g]
+    kind = model.geom_type[g]
+    if kind == mj.mjtGeom.mjGEOM_MESH:
+        mesh = model.geom_dataid[g]
+        verts = model.mesh_vert[model.mesh_vertadr[mesh] : model.mesh_vertadr[mesh] + model.mesh_vertnum[mesh]]
+        return float((pos + verts @ rot.T)[:, 2].min())
+    if kind == mj.mjtGeom.mjGEOM_SPHERE:
+        return float(pos[2] - size[0])
+    if kind == mj.mjtGeom.mjGEOM_CAPSULE:
+        return float(pos[2] - abs(rot[2, 2]) * size[1] - size[0])
+    if kind in (mj.mjtGeom.mjGEOM_BOX, mj.mjtGeom.mjGEOM_ELLIPSOID):
+        reach = np.abs(rot[2, :]) * size if kind == mj.mjtGeom.mjGEOM_BOX else np.sqrt(np.sum((rot[2, :] * size) ** 2))
+        return float(pos[2] - np.sum(reach))
+    raise ValueError(f"no lowest point for geom type {kind}")
+
+
+def _sole_z(model, data, side):
+    """Lowest point of the foot's contact geoms (calcn and toes)."""
+    feet = {"calcn_" + side, "toes_" + side}
+    return min(
+        _geom_min_z(model, data, g)
+        for g in range(model.ngeom)
+        if model.body(model.geom_bodyid[g]).name in feet and (model.geom_contype[g] or model.geom_conaffinity[g])
+    )
+
+
 def _foot_part_pose(msk_key, side, s, planar_root=False):
+    """part3 position (forward and left of the ankle centre, height above the sole) and turn, in the foot frame."""
     model, data = _qpos0(msk_key, planar_root)
     origin, frame = _foot_frame(model, data, side)
     body = model.body(PREFIX + "part3_" + s).id
-    return frame.T @ (data.xpos[body] - origin), frame.T @ data.xmat[body].reshape(3, 3)
+    pos = frame.T @ (data.xpos[body] - origin)
+    pos[2] = data.xpos[body][2] - _sole_z(model, data, side)
+    return pos, frame.T @ data.xmat[body].reshape(3, 3)
 
 
 @pytest.mark.parametrize("planar_root", BUILDS)
@@ -123,3 +158,42 @@ def test_planar_root_keyframes_close_the_connects(msk_key):
             assert residual < MAX_RESIDUAL, (
                 f"{msk_key} planar_root, keyframe '{model.key(k).name}': connect {e} is open by {residual * 1000:.2f} mm"
             )
+
+
+def _floor_contacts(spec):
+    """Bodies in contact with a floor laid 2 cm above the sole at stand (the feet sink into it).
+    The floor is placed in the spec: a world geom's position is not recomputed after compile."""
+    floor = spec.worldbody.add_geom(
+        name="ut_test_floor", type=mj.mjtGeom.mjGEOM_PLANE, size=[5, 5, 0.1], contype=1, conaffinity=1
+    )
+    model = spec.compile()
+    data = mj.MjData(model)
+    mj.mj_resetDataKeyframe(model, data, model.key("stand").id)
+    mj.mj_forward(model, data)
+    floor.pos = [0.0, 0.0, min(_sole_z(model, data, side) for side in ("r", "l")) + 0.02]
+    model = spec.compile()
+    data = mj.MjData(model)
+    mj.mj_resetDataKeyframe(model, data, model.key("stand").id)
+    mj.mj_forward(model, data)
+    spec.delete(floor)
+    floor = model.geom("ut_test_floor").id
+    touching = set()
+    for c in data.contact[: data.ncon]:
+        if floor in (c.geom1, c.geom2):
+            other = c.geom2 if c.geom1 == floor else c.geom1
+            touching.add(model.body(model.geom_bodyid[other]).name)
+    return touching
+
+
+@pytest.mark.parametrize("msk_key", MSKS)
+def test_foot_part_does_not_touch_the_floor(msk_key, tmp_path):
+    xml = tmp_path / "ut.xml"
+    load_combined(msk_key, DEVICE, export_xml=str(xml))
+    spec = mj.MjSpec.from_file(str(xml))
+    touching = _floor_contacts(spec)
+    assert {"calcn_r", "calcn_l"} <= touching, f"{msk_key}: the feet do not reach the floor ({touching})"
+    assert not any(name.startswith(PREFIX + "part3") for name in touching), f"{msk_key}: {touching}"
+    # Without the excludes the foot part does touch it, so the check above can fail.
+    for exclude in list(spec.excludes):
+        spec.delete(exclude)
+    assert any(name.startswith(PREFIX + "part3") for name in _floor_contacts(spec))

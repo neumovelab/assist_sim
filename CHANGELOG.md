@@ -7,9 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [1.1.1] — Licenses and device-model sources
+## [1.1.1] — Licenses, device-model sources, and the UTAnkleExo_L2 foot part
 
-No change to any model: every combination compiles to the same model as 1.1.0.
+Only UTAnkleExo_L2 changes (see Fixed): every other combination compiles to the same model as
+1.1.0.
 
 ### Added
 
@@ -25,6 +26,18 @@ No change to any model: every combination compiles to the same model as 1.1.0.
 - `LICENSE` and `models/MPL/LICENSE` kept the template line "Copyright [yyyy] [name of copyright
   owner]".
 - The DephyExoBoot_L1 model header named a terrain configuration (copied header).
+- **UTAnkleExo_L2 carried ground reaction force through its foot part.** In stance, the foot
+  part's collision box (a side frame beside the shoe) reached below the sole and took 110-310 N per
+  foot. The foot touch sensors (and so a controller that reads them) missed that load, and the
+  connects carried it as attachment force (100-380 N, against the 9.3 N weight of one side).
+  - On myolegs22 and myolegs26 the exo now sits 9.77 mm higher, at its myolegs height above the
+    sole. It had kept its myolegs pose relative to the ankle centre, which is 9.8 mm closer to the
+    sole on these models, so it reached 12.5 mm below the sole at stand (3.2 mm on myolegs). The
+    hinge overrides move with it, so joint2 stays on the ankle axis.
+  - The foot part no longer collides with the world (floor and terrain) on any MSK: even at the
+    myolegs height its box reaches below the sole in stance.
+  - `tests/test_utankleexo_fit.py` reads the exo's height from the sole, and a floor test checks
+    that the feet touch a floor and the foot part does not.
 
 ## [1.1.0] — MyoAssist 1 manuscript-revision release
 

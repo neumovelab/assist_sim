@@ -37,8 +37,8 @@ Models derived from MyoSuite (https://github.com/MyoHub/myosuite, Apache License
                   and the MyoChallenge 2024 bimanual scene added (models/MPL/CONVERSION.md).
   UTAnkleExo      The University of Twente ankle exoskeleton model of MyoSuite
                   (simhive/exo_sim), Copyright 2024 Vikash Kumar. Modified by the NeuMove
-                  Laboratory: placement and hinge axis per musculoskeletal model, actuators and
-                  attachments in L2config.yaml.
+                  Laboratory: placement and hinge axis per musculoskeletal model, no floor
+                  contact for the foot part, actuators and attachments in L2config.yaml.
   YCB             The gelatin box object of MyoSuite, Copyright 2021-2022 Vikash Kumar,
                   derived from the YCB Object and Model Set.
   AuxivoLiftsuit  The Auxivo LiftSuit geometry of MyoBack (Walia et al., 2025), from a
